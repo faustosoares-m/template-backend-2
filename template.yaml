@@ -1,0 +1,31 @@
+apiVersion: scaffolder.backstage.io/v1beta3
+kind: Template
+metadata:
+  name: TEMPLATE_NAME
+  title: TEMPLATE_TITLE
+  description: TEMPLATE_DESCRIPTION
+spec:
+  owner: platform
+  type: service
+
+  parameters:
+    - title: Informações básicas
+      required:
+        - name
+        - owner
+      properties:
+        name:
+          title: Nome do componente
+          type: string
+          description: Nome do repositório/componente a ser criado
+        owner:
+          title: Owner
+          type: string
+          description: Time responsável pelo componente
+
+  steps:
+    - id: fetch
+      name: Buscar conteúdo do template
+      action: fetch:template
+      input:
+        url: .
